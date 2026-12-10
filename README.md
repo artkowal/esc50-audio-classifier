@@ -19,13 +19,15 @@ Oba modele mają wyjaśnienia (Grad-CAM, Integrated Gradients) i działają w ap
 | F1 macro | 0,724 | 0,572 |
 | Parametry | 401 650 | 382 258 |
 | Czas epoki (RTX 5060 Laptop) | 2,8 s | 1,2 s |
-| Predykcja: GPU / CPU | 0,8 / 16 ms | 0,4 / 50 ms |
+| Predykcja: GPU / CPU | 0,8 / 16–17 ms | 0,4 / 21–50 ms |
 
 Dla porównania, w literaturze (modele uczone tylko na ESC-50):
 
 - prosta CNN: 64,5%,
 - sieci na surowym sygnale: 51–69%,
 - człowiek: 81,3%.
+
+Czas na CPU zależy od obciążenia laptopa (pomiary z różnych uruchomień). CNN był szybszy w każdym pomiarze.
 
 ## Wymagania
 
@@ -60,6 +62,8 @@ Aplikacja otworzy się w przeglądarce, zwykle pod adresem http://localhost:8501
 
 Wszystkie komendy uruchamiamy z głównego folderu repozytorium, z aktywnym `.venv`. Wyniki trafiają do `docs/wyniki/`, a wykresy do `docs/figures/`.
 
+**Uwaga:** komendy nadpisują zapisane wyniki. Krok 5 nadpisuje ostateczne modele w `models/`, a kroki 6–9 raporty i wykresy w `docs/`. Żeby wrócić do wersji z repozytorium, użyj `git restore models/ docs/`.
+
 | Krok | Komenda | Co robi |
 |---|---|---|
 | 1. Dane | `python src/dane.py` | kontrola podziału na foldy (1200 / 400 / 400) |
@@ -82,9 +86,9 @@ python src/cv_podsumowanie.py cnn_aug_lr0.001_cosine gru_aug_lr0.001_cosine
 
 **Skrypty pomocnicze** (eksperymenty opisane w dokumentacji):
 
-- `../../../../../home/adrian/Pobrane/trening.py` przyjmuje opcje `--bez-augmentacji`, `--lr`, `--scheduler {cosine,plateau,constant}`, `--dropout` i `--gru-dropout`;
-- `../../../../../home/adrian/Pobrane/porownaj_podzialy.py` porównuje warianty na 4 podziałach walidacyjnych;
-- `zestawienie.py` tworzy tabelę i wykres krzywych uczenia kilku eksperymentów;
+- `trening.py` przyjmuje opcje `--bez-augmentacji`, `--lr`, `--scheduler {cosine,plateau,constant}`, `--dropout` i `--gru-dropout`;
+- `porownaj_podzialy.py` porównuje warianty na 4 podziałach walidacyjnych;
+- `zestawienie.py nazwa1 nazwa2 ... --wyjscie NAZWA` tworzy tabelę i wykres krzywych uczenia podanych eksperymentów (bez nazw: wszystkich z `docs/wyniki/`);
 - `test_ciszy.py` sprawdza odporność modeli na zamianę ciszy w nagraniach na szum.
 
 ## Ustawienia
@@ -103,8 +107,8 @@ Ziarno losowości: 0. Wyniki na GPU mogą różnić się między uruchomieniami 
 
 ```
 data/            ESC-50 i cache (poza gitem)
-docs/            raporty, notatki, słownik pojęć, wyniki (wyniki/) i wykresy (figures/)
-models/          checkpointy (w gicie tylko dwa ostateczne)
+docs/            raporty dla prowadzącego, wyniki (wyniki/) i wykresy (figures/)
+models/          checkpointy: dwa ostateczne (*_val4_test5.pt) i modele z pozostałych eksperymentów
 src/             kod
 requirements.txt
 ```
