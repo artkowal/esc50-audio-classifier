@@ -160,8 +160,9 @@ def save_all(name, files, y, probs, class_names, timing, extra):
     errors.sort_values("pewnosc", ascending=False).to_csv(out / "bledy.csv", index=False)
 
     (out / "metryki.json").write_text(json.dumps({**metrics, **timing, **extra}, indent=2, ensure_ascii=False))
-    plot_confusion(cm, class_names, f"{name}: macierz pomyłek na teście (fold 5)", FIG_DIR / f"{name}_macierz.png")
-    plot_roc_pr(y, probs, metrics, f"{name}: zbiór testowy (fold 5)", FIG_DIR / f"{name}_roc_pr.png")
+    plot_confusion(cm, class_names, f"{name}: macierz pomyłek na teście (fold {extra['test_fold']})",
+    FIG_DIR / f"{name}_macierz.png")
+    plot_roc_pr(y, probs, metrics, f"{name}: zbiór testowy (fold {extra['test_fold']})", FIG_DIR / f"{name}_roc_pr.png")
     return metrics, report, conf, errors
 
 
