@@ -23,7 +23,7 @@ N_SAMPLES = 5 * SR                     # 80 000 próbek = 5 s
 
 def to_16k(x, sr_in=SR_IN):
     """Przepróbkowanie sygnału mono do 16 kHz i dopasowanie długości do dokładnie 80 000 próbek.
-    Tej samej funkcji użyjemy w aplikacji dla nagrań użytkownika."""
+    Tej samej funkcji używa aplikacja dla nagrań użytkownika."""
     x = torch.as_tensor(x, dtype=torch.float32)
     if sr_in != SR:
         x = AF.resample(x, orig_freq=sr_in, new_freq=SR)

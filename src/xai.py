@@ -1,4 +1,4 @@
-"""Zajęcia 10: wyjaśnialność modeli (XAI) na zbiorze testowym (fold 5).
+"""Wyjaśnialność modeli (XAI) na zbiorze testowym (fold 5).
 
 1. Grad-CAM dla CNN: które fragmenty spektrogramu (czas × częstotliwość) zdecydowały o wyniku.
 2. Integrated Gradients (Captum) dla GRU: które chwile surowego sygnału zdecydowały o wyniku.
@@ -9,7 +9,7 @@
 Użycie:
     python src/xai.py
 Wynik:
-    docs/figures/xai/gradcam_cnn.png, ig_gru.png, profil_czestotliwosci_cnn.png
+    docs/figures/xai/gradcam_cnn.png, ig_gru.png, ig_baseline_porownanie.png, profil_czestotliwosci_cnn.png
     docs/wyniki/xai_wyniki.md
 """
 import librosa
@@ -39,7 +39,7 @@ SILENCE_DB = -60                    # ramka cichsza niż -60 dBFS = cisza
 MIN_SILENCE_SHARE = 0.2             # do testu ciszy: nagrania z co najmniej 20% ciszy
 INK, MUTED, GRID = "#0b0b0b", "#52514e", "#e4e3df"
 IG_STEPS = 32
-NOISE_STD = 0.003                   # drugi baseline IG: cichy szum tła (ok. -50 dBFS), 3 losowania
+NOISE_STD = 0.003                   # cichy szum tła (ok. -50 dBFS): drugi baseline IG i test ciszy
 
 
 class SpecNet(nn.Module):
@@ -259,7 +259,7 @@ if __name__ == "__main__":
     gen = torch.Generator().manual_seed(0)
     for i in sel:
         sample_mask = torch.from_numpy(np.repeat(sil[i], HOP))
-        noise = torch.randn(int(sample_mask.sum()), generator=gen) * 0.003      # ok. -50 dBFS
+        noise = torch.randn(int(sample_mask.sum()), generator=gen) * NOISE_STD
         noisy[i, 0, :N_FRAMES * HOP][sample_mask] = noise
     with torch.no_grad():
         specs_noisy = torch.cat([cnn.frontend(noisy[i:i + 50].to(device)) for i in range(0, len(noisy), 50)])

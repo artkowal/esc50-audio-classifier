@@ -1,4 +1,4 @@
-"""Potok danych (zajęcia 3): Dataset i DataLoader dla obu modeli.
+"""Potok danych: Dataset i DataLoader dla obu modeli.
 
 Wspólna ścieżka dla obu modeli:
     cache 16 kHz -> normalizacja amplitudy (każde nagranie osobno) -> [tylko trening] augmentacja sygnału
@@ -72,7 +72,7 @@ class AudioDataset(Dataset):
 
 def make_loaders(val_fold=4, test_fold=5, batch_size=BATCH_SIZE, augment=True, num_workers=4):
     """Tworzy DataLoadery train/val/test. Domyślnie: trening = foldy 1-3, walidacja = 4, test = 5.
-    val_fold/test_fold przydadzą się w walidacji krzyżowej, augment=False w eksperymencie bez augmentacji.
+    val_fold/test_fold służą do walidacji krzyżowej, augment=False do eksperymentu bez augmentacji i do oceny.
     num_workers: liczba procesów przygotowujących batche równolegle z treningiem na GPU."""
     df = load_metadata()
     assert FILES_CACHE.read_text().split("\n") == df["filename"].tolist(), "Cache nie pasuje do esc50.csv"

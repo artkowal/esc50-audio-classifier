@@ -1,11 +1,11 @@
-"""Zajęcia 11: aplikacja Streamlit do rozpoznawania dźwięków otoczenia (CNN i GRU obok siebie).
+"""Aplikacja Streamlit do rozpoznawania dźwięków otoczenia (CNN i GRU obok siebie).
 
 Uruchomienie (z głównego folderu repozytorium, z aktywnym .venv):
     streamlit run src/app.py
 Aplikacja otworzy się w przeglądarce (zwykle http://localhost:8501).
 
-Przetwarzanie nagrania użytkownika jest takie samo jak w treningu:
-mono -> przepróbkowanie do 16 kHz -> wycięcie / dopełnienie do 5 s -> normalizacja amplitudy.
+Przetwarzanie nagrania użytkownika: mono -> 16 kHz -> wycięcie do 5 s -> normalizacja amplitudy
+(jak w treningu; wyjątek: krótsze nagrania dopełniamy cichym szumem, nie zerami).
 """
 import io
 import time

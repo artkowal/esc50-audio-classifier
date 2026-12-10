@@ -1,4 +1,4 @@
-"""Pętla treningowa wspólna dla obu modeli (zajęcia 4).
+"""Pętla treningowa wspólna dla obu modeli.
 
 Przykłady:
     python src/trening.py --model cnn
@@ -16,7 +16,7 @@ Ustawienia (decyzja z 2026-10-22, opcja A), takie same dla obu modeli:
     CrossEntropyLoss, AdamW (lr 1e-3, weight decay 1e-2), batch 32, maks. 100 epok,
     rozgrzewka LR przez 5 epok, potem spadek kosinusowy, Early Stopping po 20 epokach bez poprawy
     straty walidacyjnej, zapis najlepszego checkpointu (najniższa strata walidacyjna).
-Zbiór testowy NIE jest tu używany. Ocena na teście jest w osobnym skrypcie (zajęcia 8).
+Zbiór testowy NIE jest tu używany. Ocena na teście jest w osobnym skrypcie.
 
 Wyniki:
     models/<nazwa>.pt                        najlepszy checkpoint (wagi + konfiguracja)

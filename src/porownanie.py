@@ -1,4 +1,4 @@
-"""Zajęcia 9: porównanie ostatecznych modeli CNN i GRU.
+"""Porównanie ostatecznych modeli CNN i GRU.
 
 1. Koszt obliczeniowy: parametry, rozmiar pliku, czas epoki, czas predykcji (GPU i CPU), pamięć GPU.
 2. Przestrzeń cech wyciągniętych z sieci (wejście ostatniej warstwy) na zbiorze testowym:

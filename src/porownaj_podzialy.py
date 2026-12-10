@@ -7,10 +7,6 @@ Przykład:
     python src/porownaj_podzialy.py cnn_aug_lr0.001_cosine cnn_bezaug_lr0.001_cosine --wyjscie augmentacja_cnn
 Wynik: tabela w terminalu i w docs/wyniki/<wyjscie>.md
 """
-
-# python src/porownaj_podzialy.py cnn_aug_lr0.001_cosine cnn_bezaug_lr0.001_cosine --wyjscie augmentacja_cnn
-
-
 import argparse
 import json
 import statistics as st

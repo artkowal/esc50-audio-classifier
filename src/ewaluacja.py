@@ -1,8 +1,7 @@
-"""Zajęcia 8: predykcje wsadowe na zbiorze testowym (fold 5) i metryki.
+"""Predykcje wsadowe na zbiorze testowym (fold 5) i metryki.
 
-Użycie (po wyborze ostatecznych modeli):
-    python src/ewaluacja.py models/cnn_bezaug_lr0.001_cosine_val4_test5.pt
-    python src/ewaluacja.py models/<ostateczny_gru>.pt
+Użycie (ostateczne modele):
+    python src/ewaluacja.py models/cnn_aug_lr0.001_cosine_val4_test5.pt models/gru_aug_lr0.001_cosine_val4_test5.pt
 
 Dla każdego modelu zapisuje:
     docs/wyniki/test_<nazwa>/predykcje.csv     plik, prawdziwa klasa, przewidziana, pewność, 50 prawdopodobieństw
@@ -12,7 +11,7 @@ Dla każdego modelu zapisuje:
     docs/wyniki/test_<nazwa>/bledy.csv         błędne predykcje (od najbardziej pewnych)
     docs/figures/test/<nazwa>_macierz.png      macierz pomyłek 50x50
     docs/figures/test/<nazwa>_roc_pr.png       krzywe ROC i PR (uśrednione po wszystkich klasach)
-Zbiór testowy jest używany tylko tutaj, raz, dla modeli wybranych wcześniej na walidacji.
+Zbiór testowy nie służy do wyboru modeli: oceniamy na nim modele wybrane wcześniej na walidacji.
 """
 import argparse
 import json

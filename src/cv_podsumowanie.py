@@ -1,9 +1,9 @@
 """Podsumowanie 5-krotnej walidacji krzyżowej: średnia ± odchylenie metryk testowych z 5 foldów.
 
 Najpierw ewaluacja wszystkich checkpointów CV (każdy na swoim foldzie testowym):
-    python src/ewaluacja.py models/{cnn_bezaug,gru_aug}_lr0.001_cosine_{val5_test1,val1_test2,val2_test3,val3_test4,val4_test5}.pt
+    python src/ewaluacja.py models/{cnn_aug,gru_aug}_lr0.001_cosine_{val5_test1,val1_test2,val2_test3,val3_test4,val4_test5}.pt
 Potem:
-    python src/cv_podsumowanie.py cnn_bezaug_lr0.001_cosine gru_aug_lr0.001_cosine
+    python src/cv_podsumowanie.py cnn_aug_lr0.001_cosine gru_aug_lr0.001_cosine
 Wynik: tabela w terminalu i w docs/wyniki/walidacja_krzyzowa.md
 """
 import argparse
