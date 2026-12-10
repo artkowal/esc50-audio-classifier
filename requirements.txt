@@ -1,27 +1,30 @@
+# Środowisko projektu (Python 3.12, Ubuntu 24.04, NVIDIA RTX 50xx).
+# Instalacja: pip install -r requirements.txt
+
 # PyTorch z CUDA 12.8 (wymagane dla kart RTX 50xx)
 --extra-index-url https://download.pytorch.org/whl/cu128
 torch==2.11.0+cu128
 torchaudio==2.11.0+cu128
 
 # Obliczenia i dane
-numpy
-pandas
-scikit-learn
+numpy==2.5.3
+pandas==3.0.6
+scikit-learn==1.9.1
 
 # Dźwięk
-librosa
-soundfile
+librosa==1.0.0
+soundfile==0.14.0
 
 # Wykresy i EDA
-matplotlib
-umap-learn
+matplotlib==3.11.2
+umap-learn==0.5.12
 
 # Wyjaśnialność (XAI)
-captum
-grad-cam
+captum==0.9.0
+grad-cam==1.5.7
 
 # Aplikacja
-streamlit
+streamlit==1.65.0
 
 # Paski postępu
-tqdm
+tqdm==4.70.1

@@ -25,8 +25,8 @@ from pytorch_grad_cam.utils.model_targets import ClassifierOutputTarget
 from dane import ROOT
 from ewaluacja import load_model
 from potok import N_MELS, peak_normalize
-from przygotuj_cache import SR, to_16k
-from xai import HOP, N_FRAMES, SpecNet, frame_profile
+from przygotuj_cache import N_SAMPLES, SR, to_16k
+from xai import HOP, N_FRAMES, NOISE_STD, SpecNet, frame_profile
 
 CNN_CKPT = ROOT / "models" / "cnn_aug_lr0.001_cosine_val4_test5.pt"
 GRU_CKPT = ROOT / "models" / "gru_aug_lr0.001_cosine_val4_test5.pt"
@@ -69,8 +69,16 @@ def read_audio(data):
 
 
 def prepare(x, sr, start_s):
-    """Fragment od start_s: 16 kHz, dokładnie 5 s, normalizacja amplitudy (jak w treningu)."""
-    return peak_normalize(to_16k(x[int(start_s * sr):], sr))
+    """Fragment od start_s: 16 kHz, dokładnie 5 s, normalizacja amplitudy (jak w treningu).
+    Krótsze nagranie dopełniamy cichym szumem (ok. -50 dBFS), a nie cyfrową ciszą: XAI pokazało,
+    że cyfrowa cisza może wpływać na decyzje CNN, a szum tła jest naturalny dla nagrań z mikrofonu."""
+    segment = x[int(start_s * sr):]
+    real_len = min(int(round(len(segment) * SR / sr)), N_SAMPLES)     # długość właściwego nagrania po 16 kHz
+    wave = peak_normalize(to_16k(segment, sr))
+    if real_len < N_SAMPLES:
+        gen = torch.Generator().manual_seed(0)                          # stały szum: ten sam wynik przy każdym odświeżeniu
+        wave[real_len:] = torch.randn(N_SAMPLES - real_len, generator=gen) * NOISE_STD
+    return wave
 
 
 def predict(model, wave, device):
@@ -200,7 +208,7 @@ with left:
                 start = st.slider("Początek analizowanego fragmentu 5 s [s]", 0.0,
                                   float(round(duration - 5, 1)), 0.0, 0.1)
             elif duration < 5:
-                st.caption(f"Nagranie trwa {duration:.1f} s, więc zostanie dopełnione ciszą do 5 s.")
+                st.caption(f"Nagranie trwa {duration:.1f} s, więc zostanie dopełnione cichym szumem do 5 s.")
             wave = prepare(x, sr, start)
             if wave.abs().max() < 1e-4:
                 wave, error = None, "Nagranie jest zupełnie ciche."
